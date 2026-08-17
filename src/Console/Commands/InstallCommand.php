@@ -20,11 +20,15 @@ class InstallCommand extends BaseInstallCommand
 {
 
     /**
-     * The console command name.
+     * The name and signature of the console command.
+     *
+     * The parent command declares a $signature, which takes precedence over $name.
+     * Without a $signature of our own this command would register as
+     * "migrate:install" and replace the framework's install command.
      *
      * @var string
      */
-    protected $name = 'migrate-data:install';
+    protected $signature = 'migrate-data:install {--database= : The database connection to use}';
 
     /**
      * The console command description.
